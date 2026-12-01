@@ -1,0 +1,34 @@
+name: cd
+
+on:
+  workflow_run:
+    workflows: ["CI"] # Matches the 'name:' field of the upstream workflow
+    types:
+      - completed # Options: completed, requested, in_progress
+    branches:
+      - main
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: self-hosted
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v7
+      
+      - name: Docker setup login
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: docker pull image
+        run: docker pull tejasshende056/django-notes-app:latest 
+
+      - name: Stop existing container
+        run: |
+          docker rm -f django-notes-app
+      
+      - name: deploy new container 
+        run: docker run -d --name django-notes-app -p 8000:8000 tejasshende056/django-notes-app:latest 
+
