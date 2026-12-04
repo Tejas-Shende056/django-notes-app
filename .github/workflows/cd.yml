@@ -20,7 +20,7 @@ jobs:
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_PASS }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: docker pull image
         run: docker pull tejasshende056/django-notes-app:latest 
