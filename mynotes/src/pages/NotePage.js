@@ -19,23 +19,27 @@ const NotePage = () => {
   }, [id])
 
   let createNote = async () => {
-    await fetch(`/api/notes/create/`, {
+    let response = await fetch(`/api/notes/create/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({...note, 'updated': new Date()})
     })
+    let data = await response.json()
+    console.log("Create Response:", data)
   }
 
   let updateNote = async () => {
-    await fetch(`/api/notes/${id}/update/`, {
+    let response = await fetch(`/api/notes/${id}/update/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({...note, 'updated': new Date()})
     })
+    let data = await response.json()
+    console.log("Update Response:", data)
   }
 
   let deleteNote = async () => {
@@ -45,13 +49,13 @@ const NotePage = () => {
     navigate('/')
   }
 
-  let handleSubmit = () => {
+  let handleSubmit = async () => {
     if (id !== 'new' && !note.body) {
       deleteNote()
     } else if (id !== 'new') {
-      updateNote()
+      await updateNote()
     } else if (id ==='new' && note !== null) {
-      createNote()
+      await createNote()
     }
     navigate('/')
   }
@@ -67,8 +71,9 @@ const NotePage = () => {
         {id !== 'new' ? (
           <button onClick={deleteNote}>Delete</button>
         ):(
-          <button onClick={handleSubmit}>Save</button>
+          <></>
         )}
+        <button onClick={handleSubmit}>Save</button>
       </div>
       <div className="note-body">
         <textarea onChange={(e) => {setNote({...note, 'body':e.target.value})}} value={note.body}>  
