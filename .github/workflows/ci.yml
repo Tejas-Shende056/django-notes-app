@@ -3,6 +3,8 @@ name: CI
 on: 
   push:
     branches: [main]
+  permissioin:
+    contents: write
 
 jobs:
   build-and-push:
@@ -20,5 +22,17 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.sha }}
+
+      - name: Update Kubernetes Manifest
+        run: sed -i "s|image: .*| iamge: "${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.sha }}|g" Kubernetes/deplyoment.yml
+
+      - name: Commit and push manifest change
+        run: |
+          git config --global user.name "github-actions"
+          git config --global email "actions@github.com"
+          git add Kubernetes/deplyoment.yml
+          git commit -m "update image tags [skip ci]"
+          git push
+
         
