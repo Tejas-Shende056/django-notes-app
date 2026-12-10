@@ -22,16 +22,16 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.sha }}
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.run_number }}
 
       - name: Update Kubernetes Manifest
         run: | 
-          sed -i "s|image: .*|image: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.sha }}|g" Kubernetes/deployment.yml
+          sed -i "s|image: .*|image: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.run_number }}|g" Kubernetes/deployment.yml
 
       - name: Commit and push manifest change
         run: |
           git config --global user.name "github-actions"
-          git config --global email "actions@github.com"
+          git config --global user.email "actions@github.com"
           git add Kubernetes/deplyoment.yml
           git commit -m "update image tags [skip ci]"
           git push
