@@ -26,7 +26,7 @@ jobs:
 
       - name: Update Kubernetes Manifest
         run: | 
-          sed -i "s|image: .*| iamge: "${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.sha }}|g" Kubernetes/deplyoment.yml
+          sed -i "s|image: .*|image: ${{ vars.DOCKERHUB_USERNAME }}/django-notes-app:${{ github.sha }}|g" Kubernetes/deployment.yml
 
       - name: Commit and push manifest change
         run: |
