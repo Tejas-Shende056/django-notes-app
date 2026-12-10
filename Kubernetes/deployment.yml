@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: notes-app-deployment 
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: notes-app
