@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: notes-app
-        image: tejasshende056/django-notes-app:13
+        image: tejasshende056/django-notes-app:14
         imagePullPolicy: Always
         ports:
         - containerPort: 8000
