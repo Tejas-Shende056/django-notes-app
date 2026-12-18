@@ -1,0 +1,21 @@
+# Django/Python
+*.pyc
+__pycache__/
+db.sqlite3
+/staticfiles/
+
+# React/Node
+/node_modules
+/mynotes/build
+.env
+.DS_Store
+
+# Docker/Logs
+*.log
+.vscode
+/.pnp
+.pnp.js
+/coverage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

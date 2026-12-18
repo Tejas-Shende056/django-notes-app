@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes-app-deployment 
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: notes-app
+  template:
+    metadata:
+      labels: 
+        app: notes-app
+    spec:
+      containers:
+      - name: notes-app
+        image: tejasshende056/django-notes-app:14
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
